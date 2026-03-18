@@ -1,0 +1,407 @@
+< !DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Gravity | modern landing page</title>< !-- simple reset+google font (Inter) --><style>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #fafbfc;
+    color: #1a1e24;
+    line-height: 1.5;
+}
+
+/* inter font via google fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+/* container utility */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* basic flex helpers */
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* buttons */
+.btn {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.btn-primary {
+    background: #1e2b3c;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 30, 60, 0.1);
+}
+
+.btn-primary:hover {
+    background: #14212f;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(20, 40, 60, 0.25);
+}
+
+.btn-outline {
+    border: 1.5px solid #cbd5e1;
+    color: #1e2b3c;
+    background: white;
+}
+
+.btn-outline:hover {
+    border-color: #1e2b3c;
+    background: #f8fafc;
+}
+
+/* HEADER — clean, no navigation menu (landing page style) */
+.site-header {
+    padding: 20px 0;
+    background: white;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+    color: #1e2b3c;
+    line-height: 1;
+}
+
+.logo span {
+    color: #3b6ea5;
+}
+
+.header-cta {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.header-cta a {
+    color: #1e2b3c;
+    text-decoration: none;
+    border-bottom: 1px dashed #9aaebf;
+}
+
+/* HERO section */
+.hero {
+    padding: 70px 0 60px;
+    background: white;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    color: #0c1a2b;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #3b6ea5;
+    border-bottom: 4px solid #dbeafe;
+    display: inline-block;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #36454f;
+    margin-bottom: 30px;
+    max-width: 90%;
+}
+
+.hero-form-area {
+    background: #f2f6fc;
+    padding: 32px;
+    border-radius: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.hero-form-area h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.hero-form-area .small-note {
+    color: #59748f;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.input-field {
+    padding: 16px 20px;
+    border: 1px solid #cfdeed;
+    border-radius: 50px;
+    font-size: 1rem;
+    background: white;
+    transition: 0.2s;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #3b6ea5;
+    box-shadow: 0 0 0 4px rgba(59, 110, 165, 0.1);
+}
+
+.btn-block {
+    width: 100%;
+    text-align: center;
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    border-radius: 60px;
+}
+
+.trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: #4a5f73;
+}
+
+.trust-badge i {
+    font-size: 1.3rem;
+    background: #e6edf5;
+    padding: 6px 8px;
+    border-radius: 30px;
+}
+
+/* hero image placeholder */
+.hero-image {
+    background: #e2eaf3;
+    border-radius: 40px;
+    padding: 40px 20px;
+    text-align: center;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-image: radial-gradient(circle at 30% 40%, #cbdbe9 0%, transparent 30%);
+}
+
+.hero-image .mock-graph {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.hero-image p {
+    color: #1e2b3c;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+    padding: 8px 20px;
+    border-radius: 60px;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+/* social proof / companies bar */
+.social-proof {
+    background: #f8fafc;
+    padding: 40px 0;
+    border-top: 1px solid #eaf0f6;
+}
+
+.proof-logos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    color: #64748b;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.proof-logos span {
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+}
+
+/* features / benefits */
+.features {
+    padding: 80px 0;
+    background: white;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    color: #0f263b;
+}
+
+.section-sub {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #4a637b;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    background: #f9fcff;
+    padding: 40px 24px;
+    border-radius: 28px;
+    border: 1px solid #e2ecf9;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.feature-card:hover {
+    background: white;
+    border-color: #b7d3ec;
+    box-shadow: 0 20px 35px -8px rgba(40, 80, 130, 0.1);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 24px;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #3d4e64;
+}
+
+/* CTA strip — final push, only one action */
+.cta-strip {
+    background: #0f263b;
+    color: white;
+    padding: 70px 0;
+    text-align: center;
+}
+
+.cta-strip h2 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+.cta-strip .btn-primary {
+    background: white;
+    color: #0f263b;
+    font-size: 1.3rem;
+    padding: 18px 50px;
+    margin-top: 20px;
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4);
+}
+
+.cta-strip .btn-primary:hover {
+    background: #f0f5fe;
+}
+
+/* footer — minimal, no distraction */
+.site-footer {
+    background: #f2f5f9;
+    padding: 40px 0;
+    font-size: 0.9rem;
+    color: #446688;
+    text-align: center;
+    border-top: 1px solid #d8e2ed;
+}
+
+.site-footer small {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.footer-links a {
+    color: #1e3a5f;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* mobile */
+@media (max-width: 800px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .proof-logos {
+        justify-content: center;
+    }
+
+    .container {
+        padding: 0 20px;
+    }
+}
+
+</style></head><body>< !-- header — no menu,
+only brand and subtle sign‑in (optional but low distraction) --><header class="site-header"><div class="container flex"><div class="logo">Gravity<span>.</span></div><div class="header-cta"><a href="#">already have an account? →</a></div></div></header>< !-- main hero section: value proposition+short form (single goal) --><section class="hero"><div class="container hero-grid"><div class="hero-content"><h1>Launch faster with <span>gravity‑ready</span>data</h1><p>Stop guessing. Start growing. Get real‑time analytics,
+cohort insights,
+and built‑in growth tools — all in one landing.</p>< !-- trust builder micro copy --><div style="display: flex; gap: 24px; margin-top: 24px;"><div style="display: flex; align-items: center; gap: 6px;">⭐️⭐️⭐️⭐️⭐️ <span style="color: #2c3e4f;">4.9/5 (2.4k reviews)</span></div><div style="color: #2470a0;">🔒 GDPR & CCPA ready</div></div></div>< !-- form card – single CTA: early access --><div class="hero-form-area"><h3>Get early access →</h3><div class="small-note">No spam,
+only product updates. Unsubscribe anytime.</div><form action="#" method="post"><div class="input-group"><input type="text" class="input-field" placeholder="Full name" required><input type="email" class="input-field" placeholder="Work email" required></div><button type="submit" class="btn btn-primary btn-block">⚡ Reserve my spot</button></form>< !-- social proof / trust badges inside form area --><div class="trust-badge"><i>🛡️</i><span>100% data privacy · 50+beta companies</span></div><div class="trust-badge" style="margin-top: 8px;"><i>⏱️</i><span>No credit card · setup in 2 min</span></div></div></div></section>< !-- visible social proof (companies that trust) --><section class="social-proof"><div class="container"><div class="proof-logos"><span>◈ kiln</span><span>◈ urban loft</span><span>◈ bridgewater</span><span>◈ radiant</span><span>◈ capsule</span></div></div></section>< !-- feature section with icons and benefit copy --><section class="features"><div class="container"><h2 class="section-title">Built for conversions,
+not clutter</h2><p class="section-sub">Everything you need to turn visitors into customers — and keep them.</p><div class="feature-grid"><div class="feature-card"><div class="feature-icon">📊</div><h3>Live analytics</h3><p>See exactly where users drop off. Funnel reports updated in real time.</p></div><div class="feature-card"><div class="feature-icon">🧩</div><h3>No‑code blocks</h3><p>Add forms,
+polls,
+or countdowns. Just drag,
+drop,
+publish.</p></div><div class="feature-card"><div class="feature-icon">⚡</div><h3>Blazing fast</h3><p>Under 100ms load time. Core Web Vitals optimized out of the box.</p></div></div>< !-- extra micro test: highlight one more benefit (short form) --><div style="margin-top: 48px; background: #ebf3fa; border-radius: 60px; padding: 18px 28px; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">✨ <strong>trusted by 300+product teams</strong>— from early stage to public companies. </div></div></section>< !-- strong CTA section – only one thing: start free trial --><section class="cta-strip"><div class="container"><h2>Ready to launch with clarity?</h2><div style="font-size: 1.4rem; opacity: 0.9; margin-bottom: 10px;">Join the waitlist — first 100 get 6 months free</div><a href="#" class="btn btn-primary">👆 Claim your spot — it's free</a>
+ <div style="margin-top: 30px; opacity: 0.7; display: flex; gap: 20px; justify-content: center; font-size: 0.95rem;"><span>🚀 no credit card</span><span>🔁 cancel anytime</span></div></div></section>< !-- footer – minimal,
+a few links to avoid distraction,
+no major menu --><footer class="site-footer"><div class="container"><small>© 2026 Gravity Technologies — built for one purpose: your growth.</small><div class="footer-links"><a href="#">privacy</a><a href="#">terms</a><a href="#">contact</a><a href="#">@gravity</a></div><div style="margin-top: 24px; font-size: 0.8rem; color: #3d637f;">✨ single‑mindedly focused on your signup — no navigation, no distractions.</div></div></footer>< !-- a tiny empty spacer for aesthetics (nothing) --></body></html>
